@@ -58,13 +58,6 @@ export function initialiseAnalytics(): Promise<void> {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(data.measurementId)}`;
     document.head.appendChild(script);
 
-    // Preserve the existing Tag Manager container, but only load after consent.
-    analyticsWindow.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
-    const manager = document.createElement("script");
-    manager.id = "ohmyats-gtm";
-    manager.async = true;
-    manager.src = "https://www.googletagmanager.com/gtm.js?id=GTM-MKJMKC8N";
-    document.head.appendChild(manager);
   })();
   return starting;
 }

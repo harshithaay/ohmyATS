@@ -49,8 +49,10 @@ describe("Google Analytics consent", () => {
     await Promise.all([initialiseAnalytics(), initialiseAnalytics()]);
     expect(invoke).toHaveBeenCalledTimes(1);
     expect(document.querySelectorAll("#ohmyats-gtag")).toHaveLength(1);
+    expect(document.getElementById("ohmyats-gtm")).toBeNull();
     expect(document.getElementById("ohmyats-gtag")?.getAttribute("src")).toBe("https://www.googletagmanager.com/gtag/js?id=G-TEST123");
     const layer = (window as Window & { dataLayer?: unknown[] }).dataLayer ?? [];
+    expect(layer).not.toContainEqual(expect.objectContaining({ event: "gtm.js" }));
     const commands = layer.filter(item => Object.prototype.toString.call(item) === "[object Arguments]").map(item => Array.from(item as ArrayLike<unknown>));
     expect(commands).toContainEqual(["consent", "default", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }]);
     expect(commands.filter(command => command[0] === "config")).toHaveLength(1);

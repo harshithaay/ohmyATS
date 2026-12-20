@@ -1,5 +1,3 @@
-import { supabase } from "@/integrations/supabase/client";
-
 export const ANALYTICS_CONSENT_KEY = "ohmyats-analytics-consent-v1";
 export const ANALYTICS_CONSENT_EVENT = "ohmyats-analytics-consent";
 type Consent = "accepted" | "declined";
@@ -20,19 +18,13 @@ export function setAnalyticsConsent(consent: Consent) {
   try { localStorage.setItem(ANALYTICS_CONSENT_KEY, consent); } catch { /* Storage can be blocked. */ }
   window.dispatchEvent(new CustomEvent(ANALYTICS_CONSENT_EVENT));
   if (consent === "accepted") void initialiseAnalytics();
-  else if (document.getElementById("ohmyats-gtag")) window.location.reload();
+  else if (document.getElementById("ohmyats-gtm")) window.location.reload();
 }
 
 export function initialiseAnalytics(): Promise<void> {
   if (getAnalyticsConsent() !== "accepted") return Promise.resolve();
   if (starting) return starting;
   starting = (async () => {
-    const { data, error } = await supabase.functions.invoke("analytics-config");
-    if (error || typeof data?.measurementId !== "string" || !/^G-[A-Z0-9]+$/.test(data.measurementId)) {
-      starting = undefined;
-      return;
-    }
-    if (getAnalyticsConsent() !== "accepted") return;
     const analyticsWindow = window as AnalyticsWindow;
     analyticsWindow.dataLayer = analyticsWindow.dataLayer || [];
     analyticsWindow.gtag = function (..._args: unknown[]) {
@@ -46,16 +38,11 @@ export function initialiseAnalytics(): Promise<void> {
     });
     gtag("set", "developer_id.dZjgwMW", true);
     gtag("js", new Date());
-    gtag("config", data.measurementId, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      // Do not include query strings that could contain personal information.
-      page_location: window.location.origin + window.location.pathname,
-    });
+    analyticsWindow.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
     const script = document.createElement("script");
-    script.id = "ohmyats-gtag";
+    script.id = "ohmyats-gtm";
     script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(data.measurementId)}`;
+    script.src = "https://www.googletagmanager.com/gtm.js?id=GTM-KV4XJPSM";
     document.head.appendChild(script);
 
   })();

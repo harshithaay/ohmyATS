@@ -37,84 +37,84 @@ type SeoMeta = { title: string; description: string };
 
 const seo: Record<string, SeoMeta> = {
   "/": {
-    title: "Made for ATS — AI CV Scanner & Job Tracker",
+    title: "ohmyATS — AI CV Scanner & Job Tracker",
     description: "Optimise your CV for ATS screening and land more interviews with AI-powered CV analysis, cover letters, and job tracking.",
   },
   "/scan": {
-    title: "ATS CV Scanner — Made for ATS",
+    title: "ATS CV Scanner — ohmyATS",
     description: "Scan your CV against any job description and get a brutally honest ATS match score with section-by-section feedback.",
   },
   "/cover-letter": {
-    title: "AI Cover Letter Generator — Made for ATS",
+    title: "AI Cover Letter Generator — ohmyATS",
     description: "Generate tailored 3-paragraph cover letters in English or French, optimised for French and EU professional standards.",
   },
   "/interview": {
-    title: "AI Interview Simulator — Made for ATS",
+    title: "AI Interview Simulator — ohmyATS",
     description: "Practise interviews with an AI coach that evaluates your answers and gives feedback grounded in your CV and target role.",
   },
   "/interview-qa": {
-    title: "Interview Q&A Prep — Made for ATS",
+    title: "Interview Q&A Prep — ohmyATS",
     description: "Get custom interview questions and model answers based on the company, sector, and interview type.",
   },
   "/versions": {
-    title: "CV Version History — Made for ATS",
+    title: "CV Version History — ohmyATS",
     description: "Track every iteration of your CV with automated AI saves and manual entries to compare changes over time.",
   },
   "/jd-optimizer": {
-    title: "Job Description Optimiser — Made for ATS",
+    title: "Job Description Optimiser — ohmyATS",
     description: "Refine job descriptions and surface the keywords, skills, and signals that drive ATS matching.",
   },
   "/keywords": {
-    title: "Keyword Analyser — Made for ATS",
+    title: "Keyword Analyser — ohmyATS",
     description: "Identify trending and missing keywords between your CV and the target job description for stronger ATS scoring.",
   },
   "/cold-outreach": {
-    title: "Cold Outreach Generator — Made for ATS",
+    title: "Cold Outreach Generator — ohmyATS",
     description: "Write warm, concise outreach messages that pitch your fit, value, and credibility in under 90 words.",
   },
   "/linkedin": {
-    title: "LinkedIn Profile Coach — Made for ATS",
+    title: "LinkedIn Profile Coach — ohmyATS",
     description: "Audit your LinkedIn profile, estimate your SSI, and get copy-paste fixes for headline, About, and experience.",
   },
   "/tracker": {
-    title: "Job Application Tracker — Made for ATS",
+    title: "Job Application Tracker — ohmyATS",
     description: "Track CDI, CDD, internship, and freelance applications across stages with a visual board built for job seekers.",
   },
   "/contacts": {
-    title: "Company Contacts Directory — Made for ATS",
+    title: "Company Contacts Directory — ohmyATS",
     description: "Manage CEOs, HR, and Marketing leads in a spreadsheet-style directory with bulk Excel import.",
   },
   "/notes": {
-    title: "Job Search Notes — Made for ATS",
+    title: "Job Search Notes — ohmyATS",
     description: "Capture company research, interview notes, and follow-up reminders in one organised workspace.",
   },
   "/portfolio": {
-    title: "Portfolio Builder — Made for ATS",
+    title: "Portfolio Builder — ohmyATS",
     description: "Showcase your projects and case studies in a portfolio tailored to your target roles.",
   },
   "/elevator-pitch": {
-    title: "Elevator Pitch Generator — Made for ATS",
+    title: "Elevator Pitch Generator — ohmyATS",
     description: "Generate 30, 60, and 90-second elevator pitches grounded in your CV and target role.",
   },
   "/profile": {
-    title: "Your Profile — Made for ATS",
-    description: "Manage your account, CV, and preferences for the Made for ATS toolkit.",
+    title: "Your Profile — ohmyATS",
+    description: "Manage your account, CV, and preferences for the ohmyATS toolkit.",
   },
   "/support": {
-    title: "Support — Made for ATS",
-    description: "Get help with the Made for ATS toolkit, from CV scanning to interview prep.",
+    title: "Support — ohmyATS",
+    description: "Get help with the ohmyATS toolkit, from CV scanning to interview prep.",
   },
   "/about": {
-    title: "About — Made for ATS",
-    description: "Made for ATS is an AI-powered job-search toolkit built for SKEMA Business School students and EU professionals.",
+    title: "About — ohmyATS",
+    description: "ohmyATS is an AI-powered job-search toolkit built for SKEMA Business School students and EU professionals.",
   },
   "/privacy": {
-    title: "Privacy Policy — Made for ATS",
-    description: "How Made for ATS collects, processes, and protects your CV and personal data under GDPR.",
+    title: "Privacy Policy — ohmyATS",
+    description: "How ohmyATS collects, processes, and protects your CV and personal data under GDPR.",
   },
   "/data-processing": {
-    title: "Data Processing — Made for ATS",
-    description: "Technical and organisational measures, sub-processors, and security details for Made for ATS.",
+    title: "Data Processing — ohmyATS",
+    description: "Technical and organisational measures, sub-processors, and security details for ohmyATS.",
   },
 };
 
